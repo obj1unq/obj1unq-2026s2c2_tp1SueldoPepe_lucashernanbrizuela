@@ -12,18 +12,22 @@ object gerente {
 
 object vendedor {
 
-  var sueldoNetoActual = 16000
+  var tieneAumento = false
 
 	method sueldoNeto(){
-        return sueldoNetoActual
+    if (tieneAumento){
+      return 16000 * 1.25
+    }else{
+      return 16000
+    }
   }
 
   method activarAumentoPorMuchasVentas() {
-     sueldoNetoActual = sueldoNetoActual * 1.25
+    tieneAumento = true
   } 
 
   method desactivarAumentoPorMuchasVentas() {
-     sueldoNetoActual = sueldoNetoActual * 0.75
+     tieneAumento = false
   }
 }
 
@@ -228,7 +232,7 @@ Bono
     return empleado.sueldoNeto() * 0.10
   }
 
-4) ....
+4) Hecho, se encuentra en img/DiagramaEstatico.jpeg
 
 5) Un mensaje que seria una orden
          (Del objeto pepe)
