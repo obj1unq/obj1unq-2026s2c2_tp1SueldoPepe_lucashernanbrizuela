@@ -42,13 +42,13 @@ Al igual que el bono por resultados, Pepe posee un bono por presentismo que pued
 
 
 1. Si pepe es cadete, tiene el bono resultado de monto fijo, y bono presentismo normal. Simular que faltó 3 días.
-Debería tener $20800 de sueldo.
+Debería tener $20800 de sueldo. (Listo)
 
-1. Si pepe es gerente, tiene el bono resultado por porcentaje, y bono de presentismo nulo. El sueldo debe dar $16500.
+1. Si pepe es gerente, tiene el bono resultado por porcentaje, y bono de presentismo nulo. El sueldo debe dar $16500. (Listo)
 
-1. Si pepe es cadete,  tiene bono de resultados por porcentaje, bono por presentismo normal, nunca faltó. Debería tener $24000 de sueldo.
+1. Si pepe es cadete,  tiene bono de resultados por porcentaje, bono por presentismo normal, nunca faltó. Debería tener $24000 de sueldo. (Listo)
 
-1. Si pepe es cadete, tiene bono de resultados por porcentaje, bono por presentismo normal, falto 1 día. Debería tener $23000 de sueldo.
+1. Si pepe es cadete, tiene bono de resultados por porcentaje, bono por presentismo normal, falto 1 día. Debería tener $23000 de sueldo.(Listo)
 
 
 # Segunda parte
@@ -60,6 +60,8 @@ Suponer que se necesita incorporar a la solución mas personas y categorías.
 Definir a **Moria**, otra persona a quien se le debe calcular el sueldo. Moria solamente tiene bono por resultados, o sea que su sueldo se calcula como `sueldo = SN + BR`
 
 A su vez, su neto es un 30% superior a lo que indica su categoría. P.ej. si Moria es una cadete, su sueldo neto es $26000.
+
+
 
 
 **Aclaraciones**
@@ -97,6 +99,7 @@ Agregar dos personas más, según lo que se detalla a continuación.
 	- Ernesto tiene como compañero a Pepe, y bono por presentismo de ajuste.
 	
 	Verificar que el sueldo de Pepe es 11500, el de Roque es 37800, y el de Ernesto es 10100.
+	                             (Hecho)
 	
 	Dibujar el diagrama de referencias que queda al final de este test. Recordar que deben incluirse los objetos definidos por nosotros, _y también_ los números y booleanos.
 	
