@@ -1,7 +1,7 @@
 object cadete {
 	method sueldoNeto(){
         return 20000
-    } 
+  } 
 }
 
 object gerente {
@@ -30,32 +30,33 @@ object vendedor {
 
 object medioTiempo {
 
-  var sueldoNetoActual = 0 
+  var categoriaBase = cadete
 
   method sueldoNeto(){
-    return sueldoNetoActual
+    return categoriaBase.sueldoNeto() / 2
   } 
-
-  method categoriaBase(categoria) {
-    sueldoNetoActual = (categoria.sueldoNeto()) / 2
-  }
   
 }
 
 
 object pepe {
 
-    var categoria = medioTiempo
-    var bonoResultado = bonoPorcentaje
-    var bonoPresentismo = bonoDemagógico
+    var categoria = cadete
+    var bonoResultado = bonoMontoFijo
+    var bonoPresentismo = bonoNormal
     var diasAusentes = 1
 
     method sueldo(){
-        return categoria.sueldoNeto() + bonoResultado.calcularBono(categoria.sueldoNeto()) + bonoPresentismo.calcularBono(diasAusentes)
+        return categoria.sueldoNeto() + bonoResultado.calcularBono(self) + bonoPresentismo.calcularBono(self)
     }
 
     method aumentarDiasAusentes(cantidad) {
         diasAusentes += cantidad
+    }
+
+
+    method cambiarCategoria(nuevaCategoria) {
+       categoria = nuevaCategoria
     }
 
     method cambiarBonoResultadoPor(nuevoBono) {
@@ -70,21 +71,33 @@ object pepe {
     method sueldoNeto() {
       return categoria.sueldoNeto()
     }
+
+    method diasAusentes() {
+      return diasAusentes
+    }
 }
 
 
 object moria {
-    var categoria = cadete
-    var bonoResultado = bonoPorcentaje
-    var diasAusentes = 1
+  var categoria = cadete
+  var bonoResultado = bonoPorcentaje
 
   method sueldo() {
-    return (categoria.sueldoNeto() * 1.3) + bonoResultado.calcularBono(categoria.sueldoNeto() * 1.3)
+    return (categoria.sueldoNeto() * 1.3) + bonoResultado.calcularBono(self)
+  }
+
+  method cambiarCategoria(nuevaCategoria) {
+    categoria = nuevaCategoria
+  }
+
+  method cambiarBonoResultadoPor(nuevoBono) {
+    bonoResultado = nuevoBono
   }
 
   method sueldoNeto() {
     return categoria.sueldoNeto() * 1.3
-  }  
+  }
+
 
 }
 
@@ -95,6 +108,10 @@ object roque {
     return 28000 + bonoResultado.calcularBono(28000) + 9000
   }
 
+  method cambiarBonoResultadoPor(nuevoBono) {
+    bonoResultado = nuevoBono
+  }
+
 
   method sueldoNeto() {
     return 28000
@@ -103,34 +120,47 @@ object roque {
 
 }
 
-object Ernesto {
+object ernesto {
 
   var compañero = pepe
   var bonoPresentismo = bonoAjuste
+  
 
   method sueldo() {
-    return compañero.sueldoNeto() + bonoPresentismo.calcularBono(0)
+    return compañero.sueldoNeto() + bonoPresentismo.calcularBono(self)
+  }
+
+  method cambiarBonoPresentismoPor(nuevoBono) {
+    bonoPresentismo = nuevoBono
+  }
+
+  method cambiarCompañero(nuevoCompañero) {
+    compañero = nuevoCompañero
+  }
+
+  method diasAusentes() {
+    return 0
   }
 }
 
 
 object bonoPorcentaje {
-  method calcularBono(sueldo) {
-    return sueldo * 0.10
+  method calcularBono(empleado) {
+    return empleado.sueldoNeto() * 0.10
   }
 }
 
 object bonoMontoFijo {
-  method calcularBono(sueldo) {
+  method calcularBono(empleado) {
     return 800
   }
 }
 
 object bonoNormal {
-  method calcularBono(diasAusentes) {
-    if (diasAusentes == 0){
+  method calcularBono(empleado) {
+    if (empleado.diasAusentes() == 0){
         return 2000
-    }else if (diasAusentes == 1){
+    }else if (empleado.diasAusentes() == 1){
         return 1000
     }else{
         return 0
@@ -139,14 +169,14 @@ object bonoNormal {
 }
 
 object bonoNulo {
-  method calcularBono(sueldo) {
-    return sueldo * 0
+  method calcularBono(empleado) {
+    return empleado.sueldoNeto() * 0
   }
 }
 
 object bonoAjuste {
-  method calcularBono(diasAusentes) {
-    if (diasAusentes == 0){
+  method calcularBono(empleado) {
+    if (empleado.diasAusentes() == 0){
       return 100
     }else{
       return 0
@@ -155,8 +185,8 @@ object bonoAjuste {
 }
 
 object bonoDemagógico {
-  method calcularBono(neto) {
-    if (neto < 18000){
+  method calcularBono(empleado) {
+    if (empleado.sueldoNeto() < 18000){
       return 500
     }else{
       return 300
@@ -168,7 +198,49 @@ object bonoDemagógico {
 
 
 /*
-Al igual que el bono por resultados, Pepe posee un bono por presentismo que puede variar mes a mes. 
-Existen varias formas de calcularlo:</br>
+
+1) el **tipo** de los objetos polimórficos
+Los tipos de objetos polimorficos son:
+Bono Categoria Persona
+
+2) los mensajes que componen ese tipo
+los mensajes que componen los tipos son
+Bono
+ -calcularBono
+Categoria
+ -sueldoNeto
+Persona
+ -sueldo
+ -sueldoNeto
+
+3) Los emisores de los mensajes polimórficos son:
+Persona (roque,moria,ernesto,pepe)
+ Este seria un ejemplo de como los objetos tipo Persona son emisores:
+
+ method sueldo() {
+    return (categoria.sueldoNeto() * 1.3) + bonoResultado.calcularBono(self)
+  }
+
+Bono
+  Este seria un ejemplo como algunos objetos de tipo bono son emisores
+
+  method calcularBono(empleado) {
+    return empleado.sueldoNeto() * 0.10
+  }
+
+4) ....
+
+5) Un mensaje que seria una orden
+         (Del objeto pepe)
+  method aumentarDiasAusentes(cantidad) {
+    diasAusentes += cantidad
+  }
+Un mensaje que seria una consulta seria
+    (De los objetos tipo Persona)
+
+  method sueldo(){
+    return categoria.sueldoNeto() + bonoResultado.calcularBono(self) + bonoPresentismo.calcularBono(self)
+  }
+
 
 */
